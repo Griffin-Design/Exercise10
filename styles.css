@@ -1,0 +1,251 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+
+header {
+  width: 100%;
+  padding: 1rem;
+  background: #222;
+  color: #fff;
+  text-align: center;
+}
+
+button {
+  margin: 1rem;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #555;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  width: 90%;
+  max-width: 900px;
+  gap: 10px;
+}
+
+
+
+.color-box:hover {
+  transform: scale(1.05);
+}
+
+
+/* hover stays clean */
+.color-box:hover {
+  transform: scale(1.05);
+}
+
+.spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fly 700ms ease-out forwards;
+  z-index: 999;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(0.3);
+    opacity: 0;
+  }
+}
+
+#title {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+#title span {
+  display: inline-block;
+  color: white;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* wave motion */
+.wave {
+  animation: waveMove 0.5s ease;
+}
+
+@keyframes waveMove {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+#generateBtn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.3s ease;
+}
+
+/* click press */
+#generateBtn.pressed {
+  transform: scale(0.96);
+}
+
+/* glow pulse */
+#generateBtn.glow {
+  box-shadow: 0 0 20px rgba(255,255,255,0.25);
+}
+
+/* ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms ease-out;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+#paintCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: auto;
+}
+
+/* keep UI above canvas */
+header,
+button,
+.palette {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+body.painting {
+  user-select: none;
+  cursor: crosshair;
+}
+
+.palette,
+header,
+button {
+  user-select: none;
+}
+
+#clearBtn {
+  margin-left: 10px;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#clearBtn:active {
+  transform: scale(0.95);
+}
+
+#clearBtn.active {
+  background: #ff4d4d;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+}
+
+.palette {
+  user-select: none;
+}
+
+.color-box {
+  height: 150px;
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  box-sizing: border-box;
+
+  opacity: 0;
+  transform: translateX(-20px);
+
+  transition: transform 0.4s ease, opacity 0.4s ease;
+
+  user-select: none;
+}
+
+/* Group buttons side by side */
+.button-group {
+  display: flex;
+  gap: 10px; /* Space between buttons */
+  margin: 1rem 0; /* Optional top/bottom padding */
+}
+
+/* Existing button styles remain unchanged */
+button {
+  padding: 0.7rem 1.2rem;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #555;
+}
+
+/* Water Wash Effect */
+.clear-effect {
+  position: fixed;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(173, 216, 230, 0.4), /* Light blue */
+    rgba(173, 216, 230, 0.2) 50%,
+    rgba(173, 216, 230, 0.1) 80%,
+    rgba(173, 216, 230, 0) 100%
+  );
+  animation: waterWash 2s ease-in-out infinite;
+  z-index: -1; /* Behind everything */
+}
+
+@keyframes waterWash {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .color-box {
+    height: 120px;
+  }
+}
